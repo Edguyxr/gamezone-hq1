@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b14">
+<title>GameZone HQ — Play. Explore. Level Up.</title>
+<style>
+:root{--bg:#080a12;--panel:#111629;--panel2:#171e34;--blue:#35c7ff;--purple:#9a67ff;--text:#f4f6ff;--muted:#9ca8c4;--line:#27304b;--good:#65e6b1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#17204a 0,transparent 35%),radial-gradient(ellipse at 90% 20%,#24143d 0,transparent 30%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button{font:inherit;cursor:pointer}a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:10;background:#090b12eF;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.nav{max-width:1100px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:900;letter-spacing:.4px;font-size:1.15rem}.brand span{color:var(--blue)}.navlinks{display:flex;gap:18px;color:var(--muted);font-size:.92rem}.navlinks a:hover{color:var(--blue)}
+.hero{max-width:1100px;margin:auto;padding:64px 20px 44px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+.eyebrow{color:var(--blue);font-size:.78rem;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(2.6rem,7vw,5rem);line-height:.98;margin:14px 0 18px;letter-spacing:-2px}
+.gradient{background:linear-gradient(90deg,var(--blue),#b28aff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:1.08rem;max-width:580px;line-height:1.65}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:800;background:linear-gradient(100deg,var(--blue),#8b70ff);color:#07101d;box-shadow:0 8px 28px #35c7ff30}
+.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);box-shadow:none}
+.hero-art{min-height:260px;border:1px solid #39436a;border-radius:24px;background:linear-gradient(145deg,#182c50,#17152e 60%,#281849);display:grid;place-items:center;position:relative;overflow:hidden}
+.orbit{width:190px;height:190px;border:1px solid #6c83ff88;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 70px #5a6dff55;transform:rotate(-18deg)}
+.orbit:before,.orbit:after{content:"";position:absolute;width:235px;height:70px;border:2px solid #35c7ff88;border-radius:50%;transform:rotate(35deg)}
+.orbit:after{transform:rotate(-35deg);border-color:#b17cff88}
+.orbit b{font-size:4rem;text-shadow:0 0 30px var(--blue)}
+section{max-width:1100px;margin:auto;padding:28px 20px 42px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}
+h2{font-size:1.8rem;margin:0 0 6px}.sub{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:18px;min-height:190px;display:flex;flex-direction:column;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:#5869a2}
+.cardtop{display:flex;align-items:center;justify-content:space-between}.emoji{font-size:2rem}.tag{font-size:.7rem;color:var(--good);border:1px solid #347b69;padding:4px 8px;border-radius:99px}
+.card h3{margin:14px 0 6px}.card p{margin:0;color:var(--muted);line-height:1.5;font-size:.92rem}.card button{margin-top:auto;align-self:flex-start;padding:9px 14px;border-radius:10px;border:1px solid #3b527b;background:#182844;color:#dff6ff;font-weight:750}
+.game-wrap{display:none;background:linear-gradient(145deg,#121a30,#0d1120);border:1px solid #364265;border-radius:20px;padding:18px;margin-top:20px}
+.game-wrap.active{display:block}.game-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.game-head h3{margin:0;font-size:1.3rem}.close{border:1px solid var(--line);background:#1b2339;color:var(--text);padding:8px 12px;border-radius:9px}
+.play-area{margin-top:16px;min-height:230px;border-radius:15px;background:#080d1b;border:1px solid #263354;padding:18px;display:grid;place-items:center;overflow:hidden}
+.instructions{color:var(--muted);font-size:.9rem;margin:10px 0 0}.scoreline{display:flex;gap:18px;color:var(--muted);font-size:.9rem;margin-top:12px;flex-wrap:wrap}.scoreline strong{color:var(--text)}
+.big-number{font-size:2.6rem;font-weight:900}.game-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.memory-grid{display:grid;grid-template-columns:repeat(4,minmax(48px,75px));gap:9px;justify-content:center;width:100%}.memory-card{height:66px;border:1px solid #40517d;border-radius:12px;background:#182443;color:#dff7ff;font-size:1.55rem;font-weight:800}.memory-card.revealed{background:#24375e;border-color:var(--blue)}
+.lane-game{width:min(100%,390px);height:280px;background:linear-gradient(#101a35,#0b1020);border:1px solid #34466d;border-radius:12px;position:relative;overflow:hidden}
+.lane{position:absolute;top:0;bottom:0;width:1px;background:#273653}.player{position:absolute;bottom:18px;width:42px;height:42px;border-radius:12px;background:linear-gradient(140deg,var(--blue),var(--purple));box-shadow:0 0 22px #35c7ff99;display:grid;place-items:center;font-size:1.2rem}
+.obstacle{position:absolute;width:38px;height:38px;border-radius:9px;background:#ff5d83;box-shadow:0 0 16px #ff5d8366}
+.target-zone{width:min(100%,440px);height:220px;border:1px solid #34466d;border-radius:14px;background:radial-gradient(circle at center,#18294c,#0b1020);position:relative;overflow:hidden}
+.target{position:absolute;width:54px;height:54px;border-radius:50%;background:linear-gradient(140deg,#35c7ff,#a16bff);border:3px solid #d9f8ff;box-shadow:0 0 24px #35c7ff99}
+.goal{width:min(100%,440px);height:210px;border:8px solid #dceaff;border-bottom-width:12px;border-radius:10px 10px 2px 2px;position:relative;background:repeating-linear-gradient(90deg,#16203a,#16203a 24px,#1c2948 25px,#1c2948 26px);overflow:hidden}
+.keeper{position:absolute;bottom:5px;left:45%;font-size:2.8rem;transition:left .15s}
+.ball{font-size:2rem;position:absolute;bottom:10px;left:calc(50% - 15px);transition:all .35s}
+footer{border-top:1px solid var(--line);padding:26px 20px;color:var(--muted);text-align:center;font-size:.85rem}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:42px}.hero-art{min-height:200px}.grid{grid-template-columns:1fr 1fr}.navlinks{gap:10px;font-size:.8rem}.nav{padding:12px 14px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.navlinks a:nth-child(3){display:none}.hero{padding-left:17px;padding-right:17px}section{padding-left:17px;padding-right:17px}.card{min-height:165px}}
+</style>
+</head>
+<body>
+<header><nav class="nav"><a class="brand" href="#"><span>GAME</span>ZONE HQ</a><div class="navlinks"><a href="#games">Games</a><a href="#about">About</a><a href="#scores">Scores</a></div></nav></header>
+<main>
+<div class="hero">
+ <div><div class="eyebrow">Your next level starts here</div><h1>PLAY MORE.<br><span class="gradient">LEVEL UP.</span></h1><p class="lead">A gaming hub for quick challenges, original mini-games, and new ways to compete. Pick a game and set a high score.</p><div class="actions"><a class="btn" href="#games">Explore games</a><a class="btn secondary" href="#about">About the hub</a></div></div>
+ <div class="hero-art"><div class="orbit"><b>Ｇ</b></div></div>
+</div>
+<section id="games">
+ <div class="section-head"><div><div class="eyebrow">Choose your challenge</div><h2>Game library</h2><p class="sub">Original browser games — no downloads required.</p></div></div>
+ <div class="grid">
+  <article class="card"><div class="cardtop"><span class="emoji">⚡</span><span class="tag">ARCADE</span></div><h3>Neon Dash</h3><p>Dodge incoming blocks and survive for as long as you can.</p><button onclick="openGame('dash')">Play game →</button></article>
+  <article class="card"><div class="cardtop"><span class="emoji">⚽</span><span class="tag">SPORT</span></div><h3>Goal Rush</h3><p>Time your shot and aim around the moving keeper to score.</p><button onclick="openGame('goal')">Play game →</button></article>
+  <article class="card"><div class="cardtop"><span class="emoji">🧠</span><span class="tag">PUZZLE</span></div><h3>Memory Grid</h3><p>Match all the pairs in as few moves as possible.</p><button onclick="openGame('memory')">Play game →</button></article>
+  <article class="card"><div class="cardtop"><span class="emoji">🎯</span><span class="tag">REACTION</span></div><h3>Star Tap</h3><p>Tap the glowing target as many times as you can before time runs out.</p><button onclick="openGame('star')">Play game →</button></article>
+ </div>
+ <div class="game-wrap" id="gameWrap">
+  <div class="game-head"><h3 id="gameTitle">Game</h3><button class="close" onclick="closeGame()">✕ Close</button></div>
+  <div class="play-area" id="playArea"></div>
+  <p class="instructions" id="instructions"></p>
+  <div class="scoreline" id="scoreline"></div>
+ </div>
+</section>
+<section id="scores"><div class="eyebrow">Your records</div><h2>Personal bests</h2><p class="sub">Scores are saved on this device in this browser.</p><div class="grid" style="margin-top:18px">
+ <div class="card"><h3>⚡ Neon Dash</h3><div class="big-number" id="best-dash">0</div><p>Best score</p></div>
+ <div class="card"><h3>⚽ Goal Rush</h3><div class="big-number" id="best-goal">0</div><p>Goals scored in one round</p></div>
+ <div class="card"><h3>🎯 Star Tap</h3><div class="big-number" id="best-star">0</div><p>Targets hit in 20 seconds</p></div>
+ </div></section>
+<section id="about"><div class="eyebrow">About GameZone HQ</div><h2>Made for players.</h2><p class="lead">GameZone HQ is an independent gaming project featuring original mini-games and challenges. New games and sections can be added as the hub grows.</p></section>
+</main><footer>© 2026 GameZone HQ · Original mini-games · Play fair, have fun.</footer>
+<script>
+const $=id=>document.getElementById(id);
+let activeGame=null, cleanupGame=null;
+function best(key){return Number(localStorage.getItem('gzhq-'+key)||0)}
+function saveBest(key,val){if(val>best(key))localStorage.setItem('gzhq-'+key,String(val));refreshBests()}
+function refreshBests(){['dash','goal','star'].forEach(k=>$('best-'+k).textContent=best(k))}
+refreshBests();
+function openGame(name){closeGame();activeGame=name;$('gameWrap').classList.add('active');$('gameWrap').scrollIntoView({behavior:'smooth',block:'start'});const area=$('playArea');area.innerHTML='';
+if(name==='dash')startDash(area);if(name==='goal')startGoal(area);if(name==='memory')startMemory(area);if(name==='star')startStar(area)}
+function closeGame(){if(cleanupGame){cleanupGame();cleanupGame=null}$('gameWrap').classList.remove('active');activeGame=null}
+function setMeta(title,instructions,score){$('gameTitle').textContent=title;$('instructions').textContent=instructions;$('scoreline').innerHTML=score||''}
+function startDash(area){
+ setMeta('⚡ Neon Dash','Use the left/right buttons or keyboard arrows to switch lanes. Avoid the red blocks.','<span>Score: <strong id="dashScore">0</strong></span><span>Best: <strong>'+best('dash')+'</strong></span>');
+ area.innerHTML='<div style="display:grid;justify-items:center;gap:12px;width:100%"><div class="lane-game" id="dashBoard"><div class="lane" style="left:33.33%"></div><div class="lane" style="left:66.66%"></div><div class="player" id="dashPlayer">▲</div></div><div class="game-controls"><button class="btn secondary" id="leftBtn">← Left</button><button class="btn" id="dashStart">Start / Restart</button><button class="btn secondary" id="rightBtn">Right →</button></div><div id="dashMsg" style="color:var(--muted)">Ready when you are.</div></div>';
+ let lane=1,score=0,running=false,raf=0,last=0,spawn=0,obs=[],speed=2.7;
+ const board=$('dashBoard'),player=$('dashPlayer');
+ function place(){player.style.left=`calc(${lane*33.333+16.666}% - 21px)`}
+ function move(d){if(running){lane=Math.max(0,Math.min(2,lane+d));place()}}
+ function key(e){if(e.key==='ArrowLeft'){e.preventDefault();move(-1)}if(e.key==='ArrowRight'){e.preventDefault();move(1)}}
+ function end(){running=false;cancelAnimationFrame(raf);$('dashMsg').textContent='Game over! Score: '+score+'. Tap Start / Restart to try again.';saveBest('dash',score)}
+ function tick(t){if(!running)return;let dt=Math.min(32,t-last);last=t;spawn+=dt;if(spawn>750){spawn=0;let l=Math.floor(Math.random()*3),el=document.createElement('div');el.className='obstacle';el.style.left=`calc(${l*33.333+16.666}% - 19px)`;el.style.top='-42px';board.appendChild(el);obs.push({el,l,y:-42})}
+ obs.forEach(o=>{o.y+=speed*dt/16;o.el.style.top=o.y+'px';if(o.y>220&&!o.passed){o.passed=true;score++;$('dashScore').textContent=score;if(score%8===0)speed+=.25}if(o.y>235){o.el.remove()}});obs=obs.filter(o=>o.y<=235);
+ if(obs.some(o=>o.l===lane&&o.y>board.clientHeight-82&&o.y<board.clientHeight-22)){end();return}raf=requestAnimationFrame(tick)}
+ function start(){obs.forEach(o=>o.el.remove());obs=[];lane=1;score=0;speed=2.7;spawn=0;last=performance.now();running=true;place();$('dashScore').textContent='0';$('dashMsg').textContent='Go!';cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
+ $('leftBtn').onclick=()=>move(-1);$('rightBtn').onclick=()=>move(1);$('dashStart').onclick=start;window.addEventListener('keydown',key);place();cleanupGame=()=>{running=false;cancelAnimationFrame(raf);window.removeEventListener('keydown',key)};
+}
+function startGoal(area){
+ setMeta('⚽ Goal Rush','Tap SHOOT when the keeper is away from the ball lane. Score as many as you can in 10 shots.','<span>Goals: <strong id="goalScore">0</strong></span><span>Shots left: <strong id="shotsLeft">10</strong></span>');
+ area.innerHTML='<div style="display:grid;justify-items:center;gap:12px;width:100%"><div class="goal"><div class="keeper" id="keeper">🧤</div><div class="ball" id="ball">⚽</div></div><div class="game-controls"><button class="btn" id="shootBtn">SHOOT ⚽</button><button class="btn secondary" id="goalReset">Restart</button></div><div id="goalMsg" style="color:var(--muted)">Press start by taking your first shot!</div></div>';
+ let goals=0,shots=10,keeperPos=45,done=false,timer=setInterval(()=>{keeperPos=Math.random()*78+5;$('keeper').style.left=keeperPos+'%'},650);
+ function shoot(){if(done)return;let aim=Math.random()*100;let scored=Math.abs(aim-keeperPos)>22;if(scored)goals++;shots--;$('goalScore').textContent=goals;$('shotsLeft').textContent=shots;$('ball').style.left=aim+'%';$('goalMsg').textContent=scored?'GOAL! Great shot!':'Saved by the keeper!';if(shots===0){done=true;$('goalMsg').textContent='Full time! You scored '+goals+' goals.';saveBest('goal',goals)}}
+ $('shootBtn').onclick=shoot;$('goalReset').onclick=()=>{goals=0;shots=10;done=false;$('goalScore').textContent=0;$('shotsLeft').textContent=10;$('goalMsg').textContent='New round — take your shot!'};cleanupGame=()=>clearInterval(timer);
+}
+function startMemory(area){
+ setMeta('🧠 Memory Grid','Flip two cards at a time and find all 8 matching pairs. Try to finish in fewer moves.','<span>Moves: <strong id="moves">0</strong></span><span>Pairs: <strong id="pairs">0 / 8</strong></span>');
+ area.innerHTML='<div style="display:grid;justify-items:center;gap:14px;width:100%"><div class="memory-grid" id="memoryGrid"></div><button class="btn secondary" id="memoryReset">New board</button><div id="memoryMsg" style="color:var(--muted)">Find the matching pairs!</div></div>';
+ let icons=['🚀','🎮','👾','💎','⚡','🛸','🏆','🔥'],first=null,lock=false,moves=0,pairs=0,flips=0;
+ function setup(){first=null;lock=false;moves=0;pairs=0;flips=0;let deck=[...icons,...icons].sort(()=>Math.random()-.5);$('memoryGrid').innerHTML='';$('moves').textContent=0;$('pairs').textContent='0 / 8';$('memoryMsg').textContent='Find the matching pairs!';deck.forEach((v,i)=>{let b=document.createElement('button');b.className='memory-card';b.textContent='?';b.dataset.value=v;b.onclick=()=>flip(b);$('memoryGrid').appendChild(b)})}
+ function flip(b){if(lock||b.classList.contains('revealed')||b.classList.contains('matched'))return;b.classList.add('revealed');b.textContent=b.dataset.value;if(!first){first=b;return}moves++;$('moves').textContent=moves;if(first.dataset.value===b.dataset.value){first.classList.add('matched');b.classList.add('matched');first=null;pairs++;$('pairs').textContent=pairs+' / 8';if(pairs===8)$('memoryMsg').textContent='You matched them all in '+moves+' moves!'}else{lock=true;let old=first;setTimeout(()=>{old.classList.remove('revealed');old.textContent='?';b.classList.remove('revealed');b.textContent='?';first=null;lock=false},700)}}
+ $('memoryReset').onclick=setup;setup();cleanupGame=()=>{};
+}
+function startStar(area){
+ setMeta('🎯 Star Tap','Hit the glowing target as many times as possible in 20 seconds. The target moves after every tap.','<span>Hits: <strong id="starScore">0</strong></span><span>Time: <strong id="starTime">20</strong>s</span><span>Best: <strong>'+best('star')+'</strong></span>');
+ area.innerHTML='<div style="display:grid;justify-items:center;gap:12px;width:100%"><div class="target-zone" id="targetZone"><button class="target" id="target" aria-label="Tap target"></button></div><button class="btn secondary" id="starStart">Start 20-second round</button><div id="starMsg" style="color:var(--muted)">Press start, then tap the target!</div></div>';
+ let hits=0,time=20,interval=null,started=false;
+ function place(){let z=$('targetZone'),t=$('target');t.style.left=Math.max(4,Math.random()*(z.clientWidth-62))+'px';t.style.top=Math.max(4,Math.random()*(z.clientHeight-62))+'px'}
+ function finish(){clearInterval(interval);started=false;$('target').style.display='none';$('starMsg').textContent='Time! You hit '+hits+' targets.';saveBest('star',hits)}
+ $('target').onclick=()=>{if(!started)return;hits++;$('starScore').textContent=hits;place()};
+ $('starStart').onclick=()=>{clearInterval(interval);hits=0;time=20;started=true;$('starScore').textContent=0;$('starTime').textContent=20;$('starMsg').textContent='Go!';$('target').style.display='block';place();interval=setInterval(()=>{time--;$('starTime').textContent=time;if(time<=0)finish()},1000)};
+ cleanupGame=()=>clearInterval(interval);
+}
+</script>
+</body>
+</html>
